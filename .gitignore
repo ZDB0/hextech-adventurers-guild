@@ -1,0 +1,32 @@
+# Важкі залежності Node.js (встановлюються через npm install)
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Зібрані продакшн-файли фронтенду
+dist/
+client/dist/
+build/
+
+# Секретні ключі та змінні середовища (НІКОЛИ не пушити в Git!)
+.env
+server/.env
+client/.env
+.env.local
+.env.*.local
+
+# Логи та кеш
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+client/.vite/
+
+# Системні файли ОС та редакторів коду
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

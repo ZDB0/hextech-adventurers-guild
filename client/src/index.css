@@ -1,0 +1,347 @@
+:root {
+  --bg-obsidian: #010a13;
+  --bg-deep-blue: #091428;
+  --bg-panel: rgba(9, 20, 40, 0.92);
+  --bg-panel-solid: #0a1628;
+  --gold-primary: #c8aa6e;
+  --gold-bright: #f0e6d2;
+  --gold-dark: #785a28;
+  --gold-muted: #a09b8c;
+  --hextech-cyan: #0ac8b9;
+  --hextech-blue: #0397ab;
+  --crimson-accent: #e84057;
+  --crimson-dark: #5c1622;
+  --victory-blue: #0a324d;
+  --defeat-red: #3d1219;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+textarea {
+  user-select: text;
+}
+
+/* Кастомний скролбар у стилі Hextech */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #010a13;
+  border-left: 1px solid rgba(120, 90, 40, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #785a28, #c8aa6e);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f0e6d2;
+}
+
+/* Базові панелі та рамки Hextech */
+.hex-panel {
+  background: linear-gradient(160deg, rgba(13, 28, 54, 0.95) 0%, rgba(1, 10, 19, 0.97) 100%);
+  border: 2px solid var(--gold-dark);
+  box-shadow:
+    0 0 0 1px rgba(200, 170, 110, 0.25) inset,
+    0 16px 48px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(10, 200, 185, 0.08);
+  position: relative;
+}
+
+.hex-panel::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(200, 170, 110, 0.18);
+  pointer-events: none;
+}
+
+.hex-title {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 12px rgba(200, 170, 110, 0.45);
+}
+
+/* Кнопки Hextech */
+.hex-btn {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  background: linear-gradient(180deg, #1e282d 0%, #091428 100%);
+  border: 2px solid var(--gold-primary);
+  padding: 11px 22px;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 14px rgba(200, 170, 110, 0.2);
+}
+
+.hex-btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2b3a42 0%, #112544 100%);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 20px rgba(200, 170, 110, 0.55);
+  transform: translateY(-1px);
+}
+
+.hex-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.hex-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  border-color: var(--gold-dark);
+}
+
+.hex-btn-cyan {
+  border-color: var(--hextech-cyan);
+  color: #cdfafa;
+  background: linear-gradient(180deg, #073842 0%, #031926 100%);
+  box-shadow: 0 0 16px rgba(10, 200, 185, 0.3);
+}
+
+.hex-btn-cyan:hover:not(:disabled) {
+  background: linear-gradient(180deg, #0b5361 0%, #05283b 100%);
+  border-color: #7ef9f0;
+  box-shadow: 0 0 26px rgba(10, 200, 185, 0.65);
+}
+
+.hex-btn-crimson {
+  border-color: var(--crimson-accent);
+  color: #ffe3e7;
+  background: linear-gradient(180deg, #4f121d 0%, #24060c 100%);
+  box-shadow: 0 0 16px rgba(232, 64, 87, 0.3);
+}
+
+.hex-btn-crimson:hover:not(:disabled) {
+  background: linear-gradient(180deg, #731929 0%, #380912 100%);
+  border-color: #ff7a8c;
+  box-shadow: 0 0 24px rgba(232, 64, 87, 0.65);
+}
+
+/* Поля вводу Hextech */
+.hex-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(1, 10, 19, 0.9);
+  border: 1px solid var(--gold-dark);
+  color: var(--gold-bright);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hex-input:focus {
+  border-color: var(--hextech-cyan);
+  box-shadow: 0 0 12px rgba(10, 200, 185, 0.35);
+}
+
+.hex-input::placeholder {
+  color: rgba(160, 155, 140, 0.65);
+}
+
+/* Бейдж балансу монет */
+.coin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(1, 10, 19, 0.88);
+  border: 1px solid var(--gold-primary);
+  color: #ffd875;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 0 12px rgba(200, 170, 110, 0.25);
+}
+
+.coin-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff3b0, #e0a82e 60%, #8c5c08 100%);
+  border: 1px solid #fff3b0;
+  box-shadow: 0 0 8px rgba(255, 216, 117, 0.75);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Плашки результату матчу / випробування VICTORY та DEFEAT */
+.banner-victory {
+  background: linear-gradient(180deg, rgba(10, 50, 77, 0.96) 0%, rgba(4, 22, 38, 0.98) 100%);
+  border: 2px solid var(--hextech-cyan);
+  box-shadow:
+    0 0 40px rgba(10, 200, 185, 0.55),
+    0 0 0 2px var(--gold-primary) inset;
+}
+
+.banner-defeat {
+  background: linear-gradient(180deg, rgba(61, 18, 25, 0.96) 0%, rgba(24, 6, 10, 0.98) 100%);
+  border: 2px solid var(--crimson-accent);
+  box-shadow:
+    0 0 40px rgba(232, 64, 87, 0.55),
+    0 0 0 2px var(--gold-dark) inset;
+}
+
+/* Модальні оверлеї */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 6, 14, 0.84);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+  animation: fadeIn 0.22s ease-out;
+}
+
+/* Ключові кадри анімацій */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes screenShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-7px, 5px) rotate(-0.8deg); }
+  40% { transform: translate(7px, -4px) rotate(0.8deg); }
+  60% { transform: translate(-5px, -5px) rotate(-0.4deg); }
+  80% { transform: translate(5px, 4px) rotate(0.4deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.animate-shake {
+  animation: screenShake 0.22s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes qtePulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.88);
+    text-shadow: 0 0 12px rgba(232, 64, 87, 0.8);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+    text-shadow: 0 0 28px rgba(255, 60, 85, 1), 0 0 48px rgba(232, 64, 87, 0.9);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.88);
+    text-shadow: 0 0 12px rgba(232, 64, 87, 0.8);
+  }
+}
+
+.qte-strike-text {
+  animation: qtePulse 0.65s infinite ease-in-out;
+}
+
+@keyframes magicDissolve {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) blur(0px);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(1.04);
+    filter: brightness(2.2) blur(2px);
+    box-shadow: 0 0 70px rgba(10, 200, 185, 0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+    filter: brightness(3) blur(14px);
+  }
+}
+
+.auth-dissolving {
+  animation: magicDissolve 0.95s forwards cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@keyframes particleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.1);
+  }
+}
+
+.magic-particle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff, #0ac8b9 60%, transparent 100%);
+  box-shadow: 0 0 12px #0ac8b9, 0 0 20px #c8aa6e;
+  pointer-events: none;
+  animation: particleBurst 0.95s forwards ease-out;
+}
+
+@keyframes bannerSlam {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-banner-slam {
+  animation: bannerSlam 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulseAura {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(10, 200, 185, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(10, 200, 185, 0.95);
+  }
+}
+
+.pulse-cyan {
+  animation: pulseAura 2s infinite ease-in-out;
+}
