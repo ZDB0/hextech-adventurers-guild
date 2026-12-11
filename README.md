@@ -70,9 +70,11 @@ hextech-adventurers-guild/
 
 Напишіть у файлі
 
-    ```PORT=3001
+    
+```text
+    PORT=3001
     RIOT_API_KEY=RGAPI-ваш-актуальний-ключ-тут
-    ```
+```
 3. Запустіть бекенд-сервер (уоманда у Bash):
     `npm start`
 
